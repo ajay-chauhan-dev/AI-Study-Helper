@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Study Helper</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-top">
+    <div class="college-info">
+      <span class="college-name">🏛️ SAGE University, Indore</span>
+      <span class="dept">Institute of Advance Computing Core | CSE</span>
+    </div>
+    <div class="header-btns">
+      <button class="btn-toggle" onclick="toggleDark()" title="Dark Mode">🌙</button>
+      <button class="btn-toggle" onclick="toggleLang()" title="Language">🌐</button>
+    </div>
+  </div>
+  <div class="header-main">
+    <h1>📚 AI Study Helper</h1>
+    <p id="header-sub">Your Smart Academic Companion</p>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs">
+  <button onclick="showTab('dashboard', this)" class="tab active">
+    <span class="tab-icon">🏠</span><span class="tab-label">Home</span>
+  </button>
+  <button onclick="showTab('notes', this)" class="tab">
+    <span class="tab-icon">📝</span><span class="tab-label">Notes</span>
+  </button>
+  <button onclick="showTab('cgpa', this)" class="tab">
+    <span class="tab-icon">🎓</span><span class="tab-label">CGPA</span>
+  </button>
+  <button onclick="showTab('attendance', this)" class="tab">
+    <span class="tab-icon">📅</span><span class="tab-label">Attend</span>
+  </button>
+  <button onclick="showTab('pomodoro', this)" class="tab">
+    <span class="tab-icon">⏱</span><span class="tab-label">Timer</span>
+  </button>
+  <button onclick="showTab('reminder', this)" class="tab">
+    <span class="tab-icon">🔔</span><span class="tab-label">Remind</span>
+  </button>
+  <button onclick="showTab('todo', this)" class="tab">
+    <span class="tab-icon">✅</span><span class="tab-label">To-Do</span>
+  </button>
+  <button onclick="showTab('quiz', this)" class="tab">
+    <span class="tab-icon">🧠</span><span class="tab-label">Quiz</span>
+  </button>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="section">
+  <div class="dashboard-greeting">
+    <h2 id="greeting-text">Good Morning! 👋</h2>
+    <p id="current-date"></p>
+  </div>
+  <div class="stats-grid">
+    <div class="stat-card" onclick="showTabById('notes')">
+      <div class="stat-icon">📝</div>
+      <div class="stat-num" id="stat-notes">0</div>
+      <div class="stat-label">Notes</div>
+    </div>
+    <div class="stat-card" onclick="showTabById('todo')">
+      <div class="stat-icon">✅</div>
+      <div class="stat-num" id="stat-todos">0</div>
+      <div class="stat-label">Tasks</div>
+    </div>
+    <div class="stat-card" onclick="showTabById('reminder')">
+      <div class="stat-icon">🔔</div>
+      <div class="stat-num" id="stat-reminders">0</div>
+      <div class="stat-label">Reminders</div>
+    </div>
+    <div class="stat-card" onclick="showTabById('attendance')">
+      <div class="stat-icon">📅</div>
+      <div class="stat-num" id="stat-attend">0</div>
+      <div class="stat-label">Subjects</div>
+    </div>
+  </div>
+  <div class="quick-actions">
+    <h3>⚡ Quick Actions</h3>
+    <div class="qa-grid">
+      <button class="qa-btn" onclick="showTabById('notes')">📝 Add Note</button>
+      <button class="qa-btn" onclick="showTabById('todo')">✅ Add Task</button>
+      <button class="qa-btn" onclick="showTabById('pomodoro')">⏱ Start Focus</button>
+      <button class="qa-btn" onclick="showTabById('quiz')">🧠 Take Quiz</button>
+    </div>
+  </div>
+  <div class="motivational">
+    <p id="motivational-quote"></p>
+  </div>
+</div>
+
+<!-- NOTES -->
+<div id="notes" class="section hidden">
+  <div class="section-header">
+    <h2 id="notes-title">📝 My Notes</h2>
+    <span class="section-badge" id="noteCount">0 notes</span>
+  </div>
+  <div class="input-group">
+    <input id="noteTitle" placeholder="Note Title..." class="input-field">
+    <select id="noteCategory" class="input-field">
+      <option value="General">📌 General</option>
+      <option value="Maths">📐 Maths</option>
+      <option value="Physics">⚛️ Physics</option>
+      <option value="CS">💻 CS / Java</option>
+      <option value="Important">⭐ Important</option>
+    </select>
+  </div>
+  <textarea id="noteText" placeholder="Write your note here..." class="input-field"></textarea>
+  <button class="btn-primary" onclick="saveNote()">💾 Save Note</button>
+  <input id="searchInput" placeholder="🔍 Search notes..." class="input-field" style="margin-top:12px" oninput="searchNotes()">
+  <div id="notesList"></div>
+</div>
+
+<!-- CGPA -->
+<div id="cgpa" class="section hidden">
+  <div class="section-header"><h2>🎓 CGPA Calculator</h2></div>
+  <div id="subjectList">
+    <div class="subject-row">
+      <input placeholder="Subject" class="subName input-field">
+      <input type="number" placeholder="Grade (0-10)" class="subGrade input-field">
+      <input type="number" placeholder="Credits" class="subCredit input-field">
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="addSubject()">+ Subject</button>
+    <button class="btn-primary" onclick="calcCGPA()">Calculate</button>
+  </div>
+  <div id="cgpaResult" class="result-card hidden"></div>
+</div>
+
+<!-- ATTENDANCE -->
+<div id="attendance" class="section hidden">
+  <div class="section-header"><h2>📅 Attendance Tracker</h2></div>
+  <div class="input-group">
+    <input id="subjectName" placeholder="Subject Name" class="input-field">
+    <input type="number" id="totalClass" placeholder="Total Classes" class="input-field">
+    <input type="number" id="attended" placeholder="Classes Attended" class="input-field">
+  </div>
+  <div class="btn-row">
+    <button class="btn-secondary" onclick="calcAttendance()">Check %</button>
+    <button class="btn-primary" onclick="saveAttendance()">💾 Save</button>
+  </div>
+  <div id="attendResult" class="result-card hidden"></div>
+  <div id="savedAttendance"></div>
+</div>
+
+<!-- POMODORO -->
+<div id="pomodoro" class="section hidden">
+  <div class="section-header"><h2>⏱ Pomodoro Timer</h2></div>
+  <div class="pomodoro-modes">
+    <button class="mode-btn active" onclick="setMode(25, this)">🎯 Focus 25m</button>
+    <button class="mode-btn" onclick="setMode(10, this)">☕ Break 10m</button>
+    <button class="mode-btn" onclick="setMode(5, this)">😴 Rest 5m</button>
+  </div>
+  <div class="timer-circle">
+    <svg class="timer-ring" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="90" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="8"/>
+      <circle id="timerRing" cx="100" cy="100" r="90" fill="none" stroke="white" stroke-width="8"
+        stroke-dasharray="565" stroke-dashoffset="0" stroke-linecap="round"
+        transform="rotate(-90 100 100)"/>
+    </svg>
+    <div class="timer-inner">
+      <div class="timer-display" id="timerDisplay">25:00</div>
+      <div id="timerStatus">Focus Time! 🎯</div>
+    </div>
+  </div>
+  <div class="btn-row" style="justify-content:center">
+    <button class="btn-secondary" onclick="startTimer()">▶ Start</button>
+    <button class="btn-secondary" onclick="pauseTimer()">⏸ Pause</button>
+    <button class="btn-primary" onclick="resetTimer()">🔄 Reset</button>
+  </div>
+  <div class="pomodoro-count">🍅 Sessions today: <strong id="sessionCount">0</strong></div>
+</div>
+
+<!-- REMINDERS -->
+<div id="reminder" class="section hidden">
+  <div class="section-header">
+    <h2>🔔 Reminders</h2>
+    <span class="section-badge" id="reminderCount">0 pending</span>
+  </div>
+  <div class="input-group">
+    <input id="reminderText" placeholder="Assignment name..." class="input-field">
+    <select id="reminderSubject" class="input-field">
+      <option>📐 Maths</option>
+      <option>⚛️ Physics</option>
+      <option>💻 CS / Java</option>
+      <option>📖 UHV</option>
+      <option>🏗️ Building Materials</option>
+      <option>📌 Other</option>
+    </select>
+    <input type="date" id="reminderDate" class="input-field">
+  </div>
+  <button class="btn-primary" onclick="addReminder()">🔔 Add Reminder</button>
+  <div id="reminderList"></div>
+</div>
+
+<!-- TO-DO -->
+<div id="todo" class="section hidden">
+  <div class="section-header">
+    <h2>✅ To-Do List</h2>
+    <span class="section-badge" id="todoCount">0 tasks</span>
+  </div>
+  <div class="input-group">
+    <input id="todoText" placeholder="Add a task..." class="input-field">
+    <select id="todoPriority" class="input-field">
+      <option value="high">🔴 High Priority</option>
+      <option value="medium">🟡 Medium</option>
+      <option value="low">🟢 Low Priority</option>
+    </select>
+  </div>
+  <button class="btn-primary" onclick="addTodo()">+ Add Task</button>
+  <div id="todoList"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section hidden">
+  <div class="section-header">
+    <h2>🧠 Flashcard Quiz</h2>
+    <span class="section-badge" id="quizScore">Score: 0</span>
+  </div>
+  <div class="quiz-add">
+    <input id="quizQ" placeholder="Question..." class="input-field">
+    <input id="quizA" placeholder="Answer..." class="input-field">
+    <button class="btn-secondary" onclick="addCard()">+ Add Flashcard</button>
+  </div>
+  <div id="flashcard-area"></div>
+  <div id="quizList"></div>
+</div>
+
+<div class="footer">Made with ❤️ | AI Study Helper | SAGE University Indore</div>
+
+<script src="script.js"></script>
+</body>
+</html>
